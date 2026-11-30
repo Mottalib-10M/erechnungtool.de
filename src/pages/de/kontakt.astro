@@ -7,8 +7,8 @@ const lang = 'de';
 const description = 'Schreiben Sie uns, wenn eine Regel oder Frist nicht stimmt, der Viewer eine Rechnungsdatei falsch liest oder Sie ein Werkzeug auf Ihrer Seite einbinden möchten.';
 ---
 <PageLayout title={`Kontakt zu ${SITE_NAMES[lang]}: Fehler melden, Werkzeug einbinden`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Kontakt', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Kontakt</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Kontakt</h1>
     <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Antwort meist innerhalb einer Woche.</p>
     <h2>Eine Regel oder Frist scheint falsch</h2>
     <p>Nennen Sie die Seite, die Angabe und, wenn möglich, die Fundstelle im Gesetz oder im BMF-Schreiben. Wir prüfen an der Quelle und korrigieren innerhalb weniger Tage.</p>

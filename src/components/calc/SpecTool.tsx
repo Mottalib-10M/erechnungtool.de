@@ -42,13 +42,14 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
     const cls = i.wide ? 'sm:col-span-2' : '';
     if (i.kind === 'choice') return <div key={i.id} className={`grid grid-rows-subgrid row-span-3 ${cls}`}><Choice id={id} label={i.label} value={String(rv[i.id])} options={i.options} onChange={set(i.id)} /></div>;
     if (i.kind === 'select') return <SelectField key={i.id} id={id} label={i.label} value={String(rv[i.id])} onChange={set(i.id)} options={optsOf(i, rv)} help={i.help} className={cls} />;
-    return <NumberField key={i.id} id={id} label={i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} className={cls} lang={lang} />;
+    return <NumberField key={i.id} id={id} label={i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} plain={i.plain} help={i.help} className={cls} lang={lang} />;
   };
   const main = spec.inputs.filter((i) => !i.adv), adv = spec.inputs.filter((i) => i.adv);
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)]">
-        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+        {/* Formulaire collant sur ordinateur : le résultat, plus long, ne laisse plus un grand vide sous les champs. */}
+        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           {main.map(field)}
           {adv.length > 0 && (
             <details className="sm:col-span-2 rounded-lg border border-navy-200 px-3 py-2">
@@ -59,10 +60,11 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
         </form>
         <ResultCard label={out.label} value={out.value} sub={out.sub}>
           <Rows rows={out.rows} />
-          {out.note && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
           <ShareRow methodHref={methodHref} labels={ui} />
         </ResultCard>
       </div>
+      {/* Note longue sous les deux colonnes : dans la colonne résultat (23rem) elle allongeait le vide à côté du formulaire. */}
+      {out.note && <p className="mt-3 text-xs text-navy-600">{out.note}</p>}
       {[out.table, ...(out.tables ?? [])].filter((x) => !!x).map((tb, ti) => (
         <div key={ti} className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">

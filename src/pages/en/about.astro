@@ -14,8 +14,8 @@ const s = (k: string, t: string) => srcLink(k, lang, t);
 const S = K.P.standards;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">About {SITE_NAMES[lang]}</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>About {SITE_NAMES[lang]}</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why this site exists</h2>
     <p>With the German e-invoicing mandate, many small businesses face a file they cannot read and a duty whose stages are hard to follow. Many offers on the subject are part of software you are expected to buy, require an account or upload invoices containing customer data to third-party servers. This site aims for the opposite: settle the mandate in a minute, and open, check and create files without any invoice leaving your device.</p>

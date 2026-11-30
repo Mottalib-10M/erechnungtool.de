@@ -26,7 +26,7 @@ export default function MiniSim({ kind, lang, href, arg }: Props) {
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <p className="text-base font-semibold text-navy-900">{a.t ?? out.label}</p>
       <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
-        <form data-simulateur-secondaire className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-y-3" onSubmit={(e) => e.preventDefault()}>
+        <form data-simulateur-secondaire className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-y-3 sm:sticky sm:top-24 sm:self-start" onSubmit={(e) => e.preventDefault()}>
           {shown.map((i) => (i.kind === 'choice' || i.kind === 'select')
             ? <SelectField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={String(rv[i.id])} onChange={set(i.id)} options={i.kind === 'select' ? optsOf(i, rv) : i.options} />
             : <NumberField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} lang={lang} />)}

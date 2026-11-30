@@ -129,7 +129,7 @@ function kleinSpec(l: Lang, a?: Args): ToolSpec {
 function archivSpec(l: Lang, a?: Args): ToolSpec {
   return {
     inputs: [
-      { id: 'jahr', label: T(l, 'Rechnung ausgestellt im Jahr', 'Invoice issued in'), def: Number(a?.jahr ?? 2025), max: 2100, decimals: 0 },
+      { id: 'jahr', label: T(l, 'Rechnung ausgestellt im Jahr', 'Invoice issued in'), def: Number(a?.jahr ?? 2025), max: 2100, decimals: 0, plain: true },
       { kind: 'select', id: 'beleg', label: T(l, 'Unterlage', 'Document'), def: String(a?.beleg ?? 'rechnung'), options: [
         { value: 'rechnung', label: T(l, 'Rechnung, Buchungsbeleg', 'Invoice, accounting voucher') },
         { value: 'handelsbrief', label: T(l, 'Handels- oder Geschäftsbrief', 'Business letter') },

@@ -15,8 +15,8 @@ const s = (k: string, t: string) => srcLink(k, lang, t);
 const d = (x: string) => displayDate(x, 'en-GB');
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Method', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">How the tools calculate and check</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>How the tools calculate and check</h1>
     <p>Every tool on this site runs in your browser. An invoice file you open and every entry in the invoice creator stay on your device; there is no upload, no account and no storage. The basis is statute, letters from the Federal Ministry of Finance and the published specifications of the formats. Date of our latest reading: {d(P.retrieved_at)}.</p>
 
     <h2>The rules of the mandate</h2>

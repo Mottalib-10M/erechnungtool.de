@@ -7,8 +7,8 @@ const lang = 'en';
 const description = 'Write to us if a rule or deadline looks wrong, the viewer reads an invoice file incorrectly, or you would like to embed one of the tools on your own website.';
 ---
 <PageLayout title={`Contact ${SITE_NAMES[lang]}: report an error, embed a tool`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We usually reply within a week.</p>
     <h2>A rule or deadline looks wrong</h2>
     <p>Name the page, the statement and, if possible, the provision in the statute or the Finance Ministry letter. We check against the source and correct within a few days.</p>

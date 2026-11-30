@@ -100,12 +100,17 @@ export function buildInvoice(f: Form, pos: Pos[], empf: Empf, steuer: Steuer, la
   return computeTotals(inv);
 }
 
-function Field({ id, label, value, onChange, bad, mono, mode, wide }: { id: string; label: string; value: string; onChange: (v: string) => void; bad?: boolean; mono?: boolean; mode?: 'email' | 'tel' | 'decimal' | 'text'; wide?: boolean }) {
+function Field({ id, label, value, onChange, bad, mono, mode, wide, wrap }: { id: string; label: string; value: string; onChange: (v: string) => void; bad?: boolean; mono?: boolean; mode?: 'email' | 'tel' | 'decimal' | 'text'; wide?: boolean; wrap?: boolean }) {
+  const cls = `w-full rounded-lg border bg-white px-3 text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20 ${mono ? 'font-mono' : ''} ${bad ? 'border-red-600' : 'border-navy-300'}`;
   return (
     <div className={wide ? 'sm:col-span-2' : ''}>
       <label htmlFor={id} className="mb-1 block text-sm font-medium text-navy-700">{label}</label>
-      <input id={id} type="text" inputMode={mode ?? 'text'} value={value} onChange={(e) => onChange(e.target.value)} autoComplete="off" aria-invalid={bad || undefined}
-        className={`h-12 w-full rounded-lg border bg-white px-3 text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20 ${mono ? 'font-mono' : ''} ${bad ? 'border-red-600' : 'border-navy-300'}`} />
+      {/* Valeur longue (adresse e-mail, conditions de paiement) : le champ passe à la ligne au lieu de couper le texte au téléphone. */}
+      {wrap
+        ? <textarea id={id} rows={1} inputMode={mode ?? 'text'} value={value} onChange={(e) => onChange(e.target.value.replace(/\s*\n\s*/g, ' '))} autoComplete="off" spellCheck={false} aria-invalid={bad || undefined}
+            className={`block min-h-12 resize-none py-[11px] leading-6 [field-sizing:content] [overflow-wrap:anywhere] ${cls}`} />
+        : <input id={id} type="text" inputMode={mode ?? 'text'} value={value} onChange={(e) => onChange(e.target.value)} autoComplete="off" aria-invalid={bad || undefined}
+            className={`h-12 ${cls}`} />}
     </div>
   );
 }
@@ -160,14 +165,74 @@ export default function Creator({ lang, preset = 'zugferd', idPrefix = 'cr', lin
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)]">
-        <form className="grid content-start gap-x-4 gap-y-3 sm:grid-cols-3 lg:col-start-1 lg:row-start-1" onSubmit={(e) => e.preventDefault()}>
-          <Choice id={`${idPrefix}-fmt`} label={t.fmt} value={empf === 'behoerde' ? 'xrechnung' : fmt} onChange={setFmt} options={[{ value: 'zugferd', label: t.zugferd }, { value: 'xrechnung', label: t.xrechnung }]} />
-          <Choice id={`${idPrefix}-empf`} label={t.empf} value={empf} onChange={setEmpf} options={[{ value: 'firma', label: t.firma }, { value: 'behoerde', label: t.behoerde }]} />
-          <Choice id={`${idPrefix}-steuer`} label={t.steuer} value={steuer} onChange={setSteuer} options={[{ value: 'regel', label: t.regel }, { value: 'klein', label: t.klein }, { value: 'rc', label: t.rc }]} />
-          <p className="text-xs text-navy-600 sm:col-span-3">{empf === 'behoerde' ? `${t.erzwungen} ` : ''}{t.privat}</p>
-        </form>
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="lg:sticky lg:top-4">
+        {/* Colonne de gauche d'un seul tenant sur ordinateur (les deux formulaires) ; au téléphone, l'ordre reste format, résultat, saisie. */}
+        <div className="contents lg:col-start-1 lg:row-start-1 lg:grid lg:content-start lg:gap-5">
+          <form className="max-lg:order-1 grid content-start gap-x-4 gap-y-3 sm:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
+            <Choice id={`${idPrefix}-fmt`} label={t.fmt} value={empf === 'behoerde' ? 'xrechnung' : fmt} onChange={setFmt} options={[{ value: 'zugferd', label: t.zugferd }, { value: 'xrechnung', label: t.xrechnung }]} />
+            <Choice id={`${idPrefix}-empf`} label={t.empf} value={empf} onChange={setEmpf} options={[{ value: 'firma', label: t.firma }, { value: 'behoerde', label: t.behoerde }]} />
+            <Choice id={`${idPrefix}-steuer`} label={t.steuer} value={steuer} onChange={setSteuer} options={[{ value: 'regel', label: t.regel }, { value: 'klein', label: t.klein }, { value: 'rc', label: t.rc }]} />
+            <p className="text-xs text-navy-600 sm:col-span-3">{empf === 'behoerde' ? `${t.erzwungen} ` : ''}{t.privat}</p>
+          </form>
+          <form className="max-lg:order-3 grid content-start gap-4" onSubmit={(e) => e.preventDefault()}>
+            <Group title={t.gV}>
+              <Field id={`${idPrefix}-sname`} label={t.sName} value={f.sName} onChange={set('sName')} bad={bad('BT-27')} wide />
+              <Field id={`${idPrefix}-sstreet`} label={t.street} value={f.sStreet} onChange={set('sStreet')} bad={bad('BT-35')} wide />
+              <Field id={`${idPrefix}-szip`} label={t.zip} value={f.sZip} onChange={set('sZip')} bad={bad('BT-38')} mode="decimal" />
+              <Field id={`${idPrefix}-scity`} label={t.city} value={f.sCity} onChange={set('sCity')} bad={bad('BT-37')} />
+              {steuer !== 'klein' && <Field id={`${idPrefix}-svat`} label={t.sVat} value={f.sVat} onChange={set('sVat')} bad={bad('BT-31')} mono />}
+              <Field id={`${idPrefix}-stax`} label={t.sTax} value={f.sTax} onChange={set('sTax')} bad={bad('BT-32')} mono />
+              <Field id={`${idPrefix}-scontact`} label={t.sContact} value={f.sContact} onChange={set('sContact')} bad={bad('BT-41')} />
+              <Field id={`${idPrefix}-sphone`} label={t.sPhone} value={f.sPhone} onChange={set('sPhone')} bad={bad('BT-42')} mode="tel" />
+              <Field id={`${idPrefix}-smail`} label={t.sMail} value={f.sMail} onChange={set('sMail')} bad={bad('BT-43', 'BT-34')} mode="email" wide wrap />
+            </Group>
+            <Group title={t.gK}>
+              <Field id={`${idPrefix}-bname`} label={t.bName} value={f.bName} onChange={set('bName')} bad={bad('BT-44')} wide />
+              <Field id={`${idPrefix}-bstreet`} label={t.street} value={f.bStreet} onChange={set('bStreet')} bad={bad('BT-50')} wide />
+              <Field id={`${idPrefix}-bzip`} label={t.zip} value={f.bZip} onChange={set('bZip')} bad={bad('BT-53')} mode="decimal" />
+              <Field id={`${idPrefix}-bcity`} label={t.city} value={f.bCity} onChange={set('bCity')} bad={bad('BT-52')} />
+              {empf === 'behoerde'
+                ? (<><Field id={`${idPrefix}-lw`} label={t.leitweg} value={f.leitweg} onChange={set('leitweg')} bad={lwBad || bad('BT-10', 'BT-49')} mono />
+                   <Field id={`${idPrefix}-order`} label={t.order} value={f.order} onChange={set('order')} /></>)
+                : <Field id={`${idPrefix}-bmail`} label={t.bMail} value={f.bMail} onChange={set('bMail')} bad={bad('BT-49')} mode="email" wide wrap />}
+              {steuer === 'rc' && <Field id={`${idPrefix}-bvat`} label={t.bVat} value={f.bVat} onChange={set('bVat')} bad={bad('BT-48')} mono />}
+            </Group>
+            <Group title={t.gR}>
+              <Field id={`${idPrefix}-nr`} label={t.number} value={f.number} onChange={set('number')} bad={bad('BT-1')} mono />
+              <DateField id={`${idPrefix}-date`} label={t.date} value={f.date} onChange={set('date')} bad={bad('BT-2')} />
+              <DateField id={`${idPrefix}-delivery`} label={t.delivery} value={f.delivery} onChange={set('delivery')} />
+              <DateField id={`${idPrefix}-due`} label={t.due} value={f.due} onChange={set('due')} />
+            </Group>
+            <fieldset className="rounded-lg border border-navy-200 p-3 sm:p-4">
+              <legend className="px-1 text-sm font-semibold text-navy-900">{t.gP}</legend>
+              <div className="grid gap-4">
+                {pos.map((p, i) => (
+                  <div key={i} className="grid gap-3 border-b border-navy-100 pb-3 sm:grid-cols-[minmax(0,2fr)_5rem_minmax(0,1fr)_7rem_5.5rem]">
+                    <Field id={`${idPrefix}-p${i}-name`} label={`${t.pName} ${i + 1}`} value={p.name} onChange={setP(i, 'name')} bad={!p.name.trim()} />
+                    <Field id={`${idPrefix}-p${i}-qty`} label={t.pQty} value={p.qty} onChange={setP(i, 'qty')} mode="decimal" />
+                    <SelectField id={`${idPrefix}-p${i}-unit`} label={t.pUnit} value={p.unit} onChange={setP(i, 'unit')} options={Object.entries(UNITS).map(([k, v]) => ({ value: k, label: v[lang === 'de' ? 0 : 1] }))} />
+                    <Field id={`${idPrefix}-p${i}-price`} label={t.pPrice} value={p.price} onChange={setP(i, 'price')} mode="decimal" />
+                    {steuer === 'regel'
+                      ? <SelectField id={`${idPrefix}-p${i}-rate`} label={t.pRate} value={p.rate} onChange={setP(i, 'rate')} options={[P.steuer.regel, P.steuer.ermaessigt, 0].map((r) => ({ value: String(r), label: `${r}${lang === 'de' ? '\u00a0' : ''}%` }))} />
+                      : <div className="self-end pb-2 text-sm text-navy-600">{lang === 'de' ? '0\u00a0%' : '0%'}</div>}
+                    {pos.length > 1 && <button type="button" className="justify-self-start text-xs text-navy-600 underline sm:col-span-5" onClick={() => setPos((o) => o.filter((_, j) => j !== i))}>{t.minus}</button>}
+                  </div>
+                ))}
+                <button type="button" className="justify-self-start text-sm font-medium text-accent-700 underline" onClick={() => setPos((o) => [...o, { name: '', qty: '1', unit: 'C62', price: '0', rate: String(P.steuer.regel) }])}>{t.plus}</button>
+              </div>
+            </fieldset>
+            <Group title={t.gZ}>
+              <Field id={`${idPrefix}-iban`} label={t.iban} value={f.iban} onChange={set('iban')} bad={bad('BT-84')} mono wide />
+              <Field id={`${idPrefix}-bic`} label={t.bic} value={f.bic} onChange={set('bic')} mono />
+              <Field id={`${idPrefix}-terms`} label={t.terms} value={f.terms} onChange={set('terms')} bad={bad('BT-20')} wide wrap />
+            </Group>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <button type="button" className="text-navy-600 underline" onClick={() => { setF(EMPTY); setPos([{ name: '', qty: '1', unit: 'C62', price: '0', rate: String(P.steuer.regel) }]); }}>{t.leeren}</button>
+              <button type="button" className="text-navy-600 underline" onClick={() => { setF(start.form); setPos(start.pos); }}>{t.beispiel}</button>
+            </div>
+          </form>
+        </div>
+        <div className="max-lg:order-2 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-24 lg:self-start">
+          <div>
             <ResultCard label={t.betrag} value={fmtMoney(inv.totals.payable, 'EUR', lang)} sub={ok ? `${t.bereit} · ${report.warnings ? t.hinweiseN(report.warnings) : ''}`.replace(/ · $/, '') : t.fehlerN(errors)}>
               <Rows rows={[[t.netto, fmtMoney(inv.totals.taxExclusive, 'EUR', lang)], [t.ust, fmtMoney(inv.totals.vatTotal ?? 0, 'EUR', lang)], [t.format, xr ? t.fX : t.fZ], [t.pruefung, `${report.rules} ${lang === 'de' ? 'Regeln' : 'rules'}, ${errors} ${lang === 'de' ? 'Fehler' : 'errors'}`]]} />
               <div className="mt-3 grid gap-2">
@@ -194,63 +259,6 @@ export default function Creator({ lang, preset = 'zugferd', idPrefix = 'cr', lin
             )}
           </div>
         </div>
-        <form className="grid content-start gap-4 lg:col-start-1 lg:row-start-2" onSubmit={(e) => e.preventDefault()}>
-          <Group title={t.gV}>
-            <Field id={`${idPrefix}-sname`} label={t.sName} value={f.sName} onChange={set('sName')} bad={bad('BT-27')} wide />
-            <Field id={`${idPrefix}-sstreet`} label={t.street} value={f.sStreet} onChange={set('sStreet')} bad={bad('BT-35')} wide />
-            <Field id={`${idPrefix}-szip`} label={t.zip} value={f.sZip} onChange={set('sZip')} bad={bad('BT-38')} mode="decimal" />
-            <Field id={`${idPrefix}-scity`} label={t.city} value={f.sCity} onChange={set('sCity')} bad={bad('BT-37')} />
-            {steuer !== 'klein' && <Field id={`${idPrefix}-svat`} label={t.sVat} value={f.sVat} onChange={set('sVat')} bad={bad('BT-31')} mono />}
-            <Field id={`${idPrefix}-stax`} label={t.sTax} value={f.sTax} onChange={set('sTax')} bad={bad('BT-32')} mono />
-            <Field id={`${idPrefix}-scontact`} label={t.sContact} value={f.sContact} onChange={set('sContact')} bad={bad('BT-41')} />
-            <Field id={`${idPrefix}-sphone`} label={t.sPhone} value={f.sPhone} onChange={set('sPhone')} bad={bad('BT-42')} mode="tel" />
-            <Field id={`${idPrefix}-smail`} label={t.sMail} value={f.sMail} onChange={set('sMail')} bad={bad('BT-43', 'BT-34')} mode="email" wide />
-          </Group>
-          <Group title={t.gK}>
-            <Field id={`${idPrefix}-bname`} label={t.bName} value={f.bName} onChange={set('bName')} bad={bad('BT-44')} wide />
-            <Field id={`${idPrefix}-bstreet`} label={t.street} value={f.bStreet} onChange={set('bStreet')} bad={bad('BT-50')} wide />
-            <Field id={`${idPrefix}-bzip`} label={t.zip} value={f.bZip} onChange={set('bZip')} bad={bad('BT-53')} mode="decimal" />
-            <Field id={`${idPrefix}-bcity`} label={t.city} value={f.bCity} onChange={set('bCity')} bad={bad('BT-52')} />
-            {empf === 'behoerde'
-              ? (<><Field id={`${idPrefix}-lw`} label={t.leitweg} value={f.leitweg} onChange={set('leitweg')} bad={lwBad || bad('BT-10', 'BT-49')} mono />
-                 <Field id={`${idPrefix}-order`} label={t.order} value={f.order} onChange={set('order')} /></>)
-              : <Field id={`${idPrefix}-bmail`} label={t.bMail} value={f.bMail} onChange={set('bMail')} bad={bad('BT-49')} mode="email" wide />}
-            {steuer === 'rc' && <Field id={`${idPrefix}-bvat`} label={t.bVat} value={f.bVat} onChange={set('bVat')} bad={bad('BT-48')} mono />}
-          </Group>
-          <Group title={t.gR}>
-            <Field id={`${idPrefix}-nr`} label={t.number} value={f.number} onChange={set('number')} bad={bad('BT-1')} mono />
-            <DateField id={`${idPrefix}-date`} label={t.date} value={f.date} onChange={set('date')} bad={bad('BT-2')} />
-            <DateField id={`${idPrefix}-delivery`} label={t.delivery} value={f.delivery} onChange={set('delivery')} />
-            <DateField id={`${idPrefix}-due`} label={t.due} value={f.due} onChange={set('due')} />
-          </Group>
-          <fieldset className="rounded-lg border border-navy-200 p-3 sm:p-4">
-            <legend className="px-1 text-sm font-semibold text-navy-900">{t.gP}</legend>
-            <div className="grid gap-4">
-              {pos.map((p, i) => (
-                <div key={i} className="grid gap-3 border-b border-navy-100 pb-3 sm:grid-cols-[minmax(0,2fr)_5rem_minmax(0,1fr)_7rem_5.5rem]">
-                  <Field id={`${idPrefix}-p${i}-name`} label={`${t.pName} ${i + 1}`} value={p.name} onChange={setP(i, 'name')} bad={!p.name.trim()} />
-                  <Field id={`${idPrefix}-p${i}-qty`} label={t.pQty} value={p.qty} onChange={setP(i, 'qty')} mode="decimal" />
-                  <SelectField id={`${idPrefix}-p${i}-unit`} label={t.pUnit} value={p.unit} onChange={setP(i, 'unit')} options={Object.entries(UNITS).map(([k, v]) => ({ value: k, label: v[lang === 'de' ? 0 : 1] }))} />
-                  <Field id={`${idPrefix}-p${i}-price`} label={t.pPrice} value={p.price} onChange={setP(i, 'price')} mode="decimal" />
-                  {steuer === 'regel'
-                    ? <SelectField id={`${idPrefix}-p${i}-rate`} label={t.pRate} value={p.rate} onChange={setP(i, 'rate')} options={[P.steuer.regel, P.steuer.ermaessigt, 0].map((r) => ({ value: String(r), label: `${r}${lang === 'de' ? '\u00a0' : ''}%` }))} />
-                    : <div className="self-end pb-2 text-sm text-navy-600">{lang === 'de' ? '0\u00a0%' : '0%'}</div>}
-                  {pos.length > 1 && <button type="button" className="justify-self-start text-xs text-navy-600 underline sm:col-span-5" onClick={() => setPos((o) => o.filter((_, j) => j !== i))}>{t.minus}</button>}
-                </div>
-              ))}
-              <button type="button" className="justify-self-start text-sm font-medium text-accent-700 underline" onClick={() => setPos((o) => [...o, { name: '', qty: '1', unit: 'C62', price: '0', rate: String(P.steuer.regel) }])}>{t.plus}</button>
-            </div>
-          </fieldset>
-          <Group title={t.gZ}>
-            <Field id={`${idPrefix}-iban`} label={t.iban} value={f.iban} onChange={set('iban')} bad={bad('BT-84')} mono wide />
-            <Field id={`${idPrefix}-bic`} label={t.bic} value={f.bic} onChange={set('bic')} mono />
-            <Field id={`${idPrefix}-terms`} label={t.terms} value={f.terms} onChange={set('terms')} bad={bad('BT-20')} />
-          </Group>
-          <div className="flex flex-wrap gap-4 text-sm">
-            <button type="button" className="text-navy-600 underline" onClick={() => { setF(EMPTY); setPos([{ name: '', qty: '1', unit: 'C62', price: '0', rate: String(P.steuer.regel) }]); }}>{t.leeren}</button>
-            <button type="button" className="text-navy-600 underline" onClick={() => { setF(start.form); setPos(start.pos); }}>{t.beispiel}</button>
-          </div>
-        </form>
       </div>
       <details className="mt-5">
         <summary className="cursor-pointer text-sm font-semibold text-navy-900">{t.vorschau}</summary>

@@ -46,7 +46,7 @@ export default function Beispiel({ lang, idPrefix = 'bsp', links }: { lang: Lang
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)]">
-        <form className="grid content-start gap-x-4 gap-y-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+        <form className="grid content-start gap-x-4 gap-y-3 sm:grid-cols-2 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           <SelectField id={`${idPrefix}-fall`} label={t.fall} value={s} onChange={(x) => setS(x as Szenario)} options={(['standard', 'klein', 'reverse', 'bund'] as Szenario[]).map((v) => ({ value: v, label: t.s[v] }))} />
           <Choice id={`${idPrefix}-fmt`} label={t.fmt} value={fmt} onChange={setFmt} options={[{ value: 'ubl', label: 'UBL' }, { value: 'cii', label: 'CII' }]} />
           <p className="text-xs text-navy-600 sm:col-span-2">{t.hinweis}</p>

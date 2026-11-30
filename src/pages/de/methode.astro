@@ -15,8 +15,8 @@ const s = (k: string, t: string) => srcLink(k, lang, t);
 const d = (x: string) => displayDate(x, 'de-DE');
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Methode', description, path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Methode', path }])]} breadcrumbs={[{ label: 'Methode' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Wie die Werkzeuge rechnen und prüfen</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Wie die Werkzeuge rechnen und prüfen</h1>
     <p>Alle Werkzeuge dieser Seite laufen in Ihrem Browser. Eine Rechnungsdatei, die Sie öffnen, und jede Angabe im Rechnungsersteller bleiben auf Ihrem Gerät; es gibt keinen Upload, kein Konto und keine Speicherung. Grundlage sind Gesetzestexte, Schreiben des Bundesfinanzministeriums und die veröffentlichten Spezifikationen der Formate. Stand unserer letzten Lesung: {d(P.retrieved_at)}.</p>
 
     <h2>Die Regeln der Pflicht</h2>

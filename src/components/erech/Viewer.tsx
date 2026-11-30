@@ -108,7 +108,7 @@ export default function Viewer({ lang, mode: m, idPrefix = 'v', links }: { lang:
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)]">
-        <form className="grid content-start gap-y-3" onSubmit={(e) => e.preventDefault()}>
+        <form className="grid content-start gap-y-3 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           <label htmlFor={`${idPrefix}-file`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}
             className={`block cursor-pointer rounded-lg border-2 border-dashed px-4 py-4 text-center ${over ? 'border-accent-500 bg-accent-50' : 'border-navy-300 bg-navy-50'}`}>
             <span className="block font-semibold text-navy-900">{t.drop}</span>

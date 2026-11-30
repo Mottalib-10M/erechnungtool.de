@@ -25,7 +25,7 @@ export default function Leitweg({ lang, idPrefix = 'lw' }: { lang: Lang; idPrefi
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)]">
-        <form className="grid content-start gap-y-1" onSubmit={(e) => e.preventDefault()}>
+        <form className="grid content-start gap-y-1 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           <label htmlFor={`${idPrefix}-id`} className="mb-1 block text-sm font-medium text-navy-700">{t.label}</label>
           <input id={`${idPrefix}-id`} type="text" value={v} onChange={(e) => setV(e.target.value)} spellCheck={false} autoComplete="off" aria-describedby={`${idPrefix}-help`}
             className="h-12 w-full rounded-lg border border-navy-300 bg-white px-4 font-mono text-lg uppercase text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20" />

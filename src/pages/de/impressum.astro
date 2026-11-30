@@ -11,8 +11,8 @@ const description = 'Anbieter, inhaltlich Verantwortlicher, Hoster, keine Beratu
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
      les marqueurs site:debut et site:fin. */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Impressum' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Impressum</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Impressum</h1>
     <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 2 Medienstaatsvertrag (MStV) für {SITE_URL}.</p>
     <h2>Anbieter</h2>
     <LegalIdentity lang={lang} />
