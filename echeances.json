@@ -1,0 +1,5 @@
+[
+  {"page": "/de/xrechnung/", "chiffre": "XRechnung 4.0 finale (Vorversion September 2026, final voraussichtlich Frühjahr 2027)", "source": "KoSIT, https://xeinkauf.de/xrechnung/", "relireLe": "2027-03-15"},
+  {"page": "/de/xrechnung/", "chiffre": "Ende der Gültigkeit von XRechnung 3.0 (mindestens bis 31.07.2027)", "source": "KoSIT, https://xeinkauf.de/xrechnung/", "relireLe": "2027-05-01"},
+  {"page": "/de/e-rechnung-fristen/", "chiffre": "Nichtbeanstandung BMF bis 30.06.2027 für Leistungen vor 2027 (FAQ Frage 11)", "source": "BMF-FAQ E-Rechnung, https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html", "relireLe": "2027-01-15"}
+]

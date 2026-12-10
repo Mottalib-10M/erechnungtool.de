@@ -25,6 +25,9 @@ describe('Form einer Rechnung je Leistungsjahr', () => {
   it('2026 : Papier ja, PDF mit Zustimmung', () => {
     expect(formZulaessig(2026, 'papier', 5e6).z).toBe('ja');
     expect(formZulaessig(2026, 'pdf', 5e6).z).toBe('zustimmung');
+    // Nichtbeanstandung BMF-FAQ Frage 11 : Rechnung für Leistung 2026 bis 30.06.2027 übermittelt
+    expect(formZulaessig(2026, 'pdf', 5e6).bis).toBe('2027-06-30');
+    expect(formZulaessig(2027, 'pdf', 500000).bis).toBe('2027-12-31');
   });
   it('2027 : nur bis 800 000 € Vorjahresumsatz', () => {
     expect(formZulaessig(2027, 'pdf', 500000).z).toBe('zustimmung');

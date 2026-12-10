@@ -88,9 +88,9 @@ function fristenSpec(l: Lang, a?: Args): ToolSpec {
       const rows: Array<[string, string]> = ['2025', '2026', '2027', '2028'].map((y) => [y === '2028' ? T(l, 'ab 2028', '2028 on') : y, zText(R.formZulaessig(Number(y), s(v, 'form') as R.Form, um, aus).z, l)]);
       return {
         label: T(l, 'Diese Rechnungsform ist', 'This invoice form is'), value: zText(r.z, l),
-        sub: r.bis ? T(l, `Übergangsregel bis ${day(r.bis, l)}.`, `Transitional rule until ${day(r.bis, l)}.`) : aus ? T(l, 'Ausnahme nach §§ 33, 34 UStDV: immer als sonstige Rechnung möglich.', 'Exception under sections 33, 34 UStDV: always possible as an ordinary invoice.') : r.z === 'nein' ? T(l, 'Ab hier verlangt § 14 Abs. 2 UStG die E-Rechnung.', 'From here, section 14(2) UStG requires the e-invoice.') : T(l, 'Eine E-Rechnung ist immer zulässig, auch ohne Zustimmung.', 'An e-invoice is always allowed, even without consent.'),
+        sub: r.bis === PF.nachfristBmf ? T(l, `Übergangsregel: Gesetz bis ${day(PF.papierBis, l)} (Übermittlung), Nichtbeanstandung laut BMF-FAQ bis ${day(r.bis, l)}.`, `Transition: by law until ${day(PF.papierBis, l)} (transmission); the Finance Ministry FAQ tolerates it until ${day(r.bis, l)}.`) : r.bis ? T(l, `Übergangsregel bis ${day(r.bis, l)}.`, `Transitional rule until ${day(r.bis, l)}.`) : aus ? T(l, 'Ausnahme nach §§ 33, 34 UStDV: immer als sonstige Rechnung möglich.', 'Exception under sections 33, 34 UStDV: always possible as an ordinary invoice.') : r.z === 'nein' ? T(l, 'Ab hier verlangt § 14 Abs. 2 UStG die E-Rechnung.', 'From here, section 14(2) UStG requires the e-invoice.') : T(l, 'Eine E-Rechnung ist immer zulässig, auch ohne Zustimmung.', 'An e-invoice is always allowed, even without consent.'),
         rows,
-        note: T(l, 'Maßgeblich ist das Jahr der Leistung, nicht das Rechnungsdatum (§ 27 Abs. 38 UStG). Zustimmung kann stillschweigend erteilt werden (BMF-Schreiben vom 15. Oktober 2025, Rn. 22).', 'What counts is the year of the supply, not the invoice date (section 27(38) UStG). Consent can be given implicitly (Finance Ministry letter of 15 October 2025, para. 22).'),
+        note: T(l, `Maßgeblich sind Leistungsjahr und Übermittlungsdatum (§ 27 Abs. 38 UStG): Leistungen 2026 bis ${day(PF.papierBis, l)}, Leistungen 2027 bei Vorjahresumsatz bis ${eur(PF.umsatzgrenze, l)} bis ${day(PF.kleinBis, l)}. Für Leistungen vor 2027 beanstandet das BMF eine sonstige Rechnung nicht, die bis ${day(PF.nachfristBmf, l)} ausgestellt und übermittelt wird (BMF-FAQ, Frage 11). Zustimmung kann stillschweigend erteilt werden (BMF-Schreiben vom 15. Oktober 2025, Rn. 22).`, `What counts is the year of supply and the date of transmission (section 27(38) UStG): supplies of 2026 by ${day(PF.papierBis, l)}, supplies of 2027 with prior-year turnover up to ${eur(PF.umsatzgrenze, l)} by ${day(PF.kleinBis, l)}. For supplies before 2027 the Finance Ministry does not object to an ordinary invoice issued and transmitted by ${day(PF.nachfristBmf, l)} (Finance Ministry FAQ, question 11). Consent can be given implicitly (Finance Ministry letter of 15 October 2025, para. 22).`),
       };
     },
   };
@@ -182,11 +182,11 @@ function folgenSpec(l: Lang, a?: Args): ToolSpec {
         label: T(l, 'Risiko für den Vorsteuerabzug Ihres Kunden', 'Risk to your customer’s input VAT'), value: lab, sub,
         rows: [
           [T(l, 'Gilt als E-Rechnung', 'Counts as an e-invoice'), form === 'erechnung' || form === 'regel' ? T(l, 'Ja', 'Yes') : T(l, 'Nein', 'No')],
-          [T(l, 'Eigenes Bußgeld für fehlende E-Rechnung', 'Specific fine for a missing e-invoice'), T(l, 'Keins im UStG', 'None in the VAT Act')],
+          [T(l, 'Eigenes Bußgeld für fehlende E-Rechnung', 'Specific fine for a missing e-invoice'), T(l, 'Keins (BMF-Schreiben vom 15. Oktober 2026, Rn. 28)', 'None (Finance Ministry letter of 15 October 2026, para. 28)')],
           [T(l, 'Bußgeld § 26a UStG', 'Fine under section 26a UStG'), form === 'keine' ? T(l, `bis ${eur(P.bussgeld.rechnungHoechst, l)}`, `up to ${eur(P.bussgeld.rechnungHoechst, l)}`) : T(l, 'Nicht einschlägig', 'Not applicable')],
           [T(l, 'Berichtigung', 'Correction'), risk === 'keins' ? T(l, 'Nicht nötig', 'Not needed') : T(l, 'E-Rechnung ausstellen, die die alte berichtigt', 'Issue an e-invoice that corrects the old one')],
         ],
-        note: T(l, 'Grundlage: § 26a Abs. 2 und 3 UStG; BMF-Schreiben vom 15. Oktober 2025, Rn. 6a, 6b und 35a, Abschnitt 15.2a UStAE.', 'Basis: section 26a(2) and (3) UStG; Finance Ministry letter of 15 October 2025, paras 6a, 6b and 35a, UStAE section 15.2a.'),
+        note: T(l, 'Grundlage: § 26a Abs. 2 und 3 UStG; BMF-Schreiben vom 15. Oktober 2025, Rn. 6a, 6b und 35a, Abschnitt 15.2a UStAE; BMF-Schreiben vom 15. Oktober 2026, Rn. 28.', 'Basis: section 26a(2) and (3) UStG; Finance Ministry letter of 15 October 2025, paras 6a, 6b and 35a, UStAE section 15.2a; Finance Ministry letter of 15 October 2026, para. 28.'),
       };
     },
   };
@@ -272,10 +272,10 @@ function istesSpec(l: Lang, a?: Args): ToolSpec {
 
 /* ------------------------------------------------------------------ ZUGFeRD : Version und Profil */
 function zfSpec(l: Lang, a?: Args): ToolSpec {
-  const versions = ['1.0', '2.0', '2.0.1', '2.1.1', '2.2', '2.3', '2.4', '2.5'];
+  const versions = ['1.0', '2.0', '2.0.1', '2.1.1', '2.2', '2.3', '2.4', '2.5', '2.6'];
   return {
     inputs: [
-      { kind: 'select', id: 'version', label: T(l, 'ZUGFeRD-Version', 'ZUGFeRD version'), def: String(a?.version ?? '2.3'), options: versions.map((x) => ({ value: x, label: x === '2.5' ? `2.5 (${P.standards.zugferd})` : x })) },
+      { kind: 'select', id: 'version', label: T(l, 'ZUGFeRD-Version', 'ZUGFeRD version'), def: String(a?.version ?? '2.3'), options: versions.map((x) => ({ value: x, label: x === '2.5' ? '2.5 (2.5.2)' : x })) },
       { kind: 'select', id: 'profil', label: T(l, 'Profil', 'Profile'), def: String(a?.profil ?? 'EN16931'), options: ['MINIMUM', 'BASICWL', 'BASIC', 'EN16931', 'EXTENDED', 'XRECHNUNG'].map((x) => ({ value: x, label: x === 'EN16931' ? 'EN 16931 (COMFORT)' : x === 'BASICWL' ? 'BASIC WL' : x })) },
     ],
     run: (v) => {

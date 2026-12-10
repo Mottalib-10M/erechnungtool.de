@@ -50,7 +50,10 @@ def text_of(raw, ctype, url):
         s = m.group(0) if m else s
         s = re.sub(r'<(script|style|nav|header|footer)\b.*?</\1>', ' ', s, flags=re.S | re.I)
     s = re.sub(r'<[^>]+>', ' ', s)
-    return re.sub(r'\s+', ' ', html.unescape(s)).strip()
+    s = re.sub(r'\s+', ' ', html.unescape(s)).strip()
+    if 'bundesfinanzministerium.de' in url and 'Sie sind hier' in s:
+        s = s[s.find('Sie sind hier'):]  # le bandeau de mesure d'audience avant ce repère change sans que la FAQ change
+    return s
 
 
 def pdf_text(raw):
@@ -67,13 +70,18 @@ def main():
     new, changes, errors = {}, [], []
     for key, src in params['sources'].items():
         url = src['url']
+        gh = re.match(r'https://github\.com/([^/]+/[^/#?]+)/?$', url)
         try:
-            raw, ctype = fetch(url)
+            if gh:  # page GitHub dynamique (fausses alertes à longueur égale) : seule la dernière release compte
+                raw, _ = fetch(f'https://api.github.com/repos/{gh.group(1)}/releases/latest')
+                txt = 'release ' + json.loads(raw)['tag_name']
+            else:
+                raw, ctype = fetch(url)
+                txt = text_of(raw, ctype, url)
         except Exception as e:  # une source injoignable ne bloque pas les autres
             errors.append(f'{key}: {url} nicht erreichbar ({e})')
             if key in old['quellen']: new[key] = old['quellen'][key]
             continue
-        txt = text_of(raw, ctype, url)
         entry = {'url': url, 'sha256': hashlib.sha256(txt.encode('utf-8')).hexdigest(), 'zeichen': len(txt)}
         prev = old['quellen'].get(key)
         if prev and prev['sha256'] != entry['sha256']:

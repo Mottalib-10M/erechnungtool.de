@@ -1,6 +1,6 @@
 {
  "_lisezmoi": "Empreintes des sources officielles, écrites par scripts/update-data.py. Ne pas éditer à la main.",
- "geprueft_am": "2026-10-26",
+ "geprueft_am": "2026-12-10",
  "quellen": {
   "ustg14": {
    "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html",
@@ -9,8 +9,8 @@
   },
   "ustg27": {
    "url": "https://www.gesetze-im-internet.de/ustg_1980/__27.html",
-   "sha256": "4f29af95fe2c12710fb31c32218b0b483c1c3ad0d7a63012e903bdb8f0f11c99",
-   "zeichen": 17985
+   "sha256": "b8c08beef6e407e971bf2f32d0d5c6bc90b8bb143468fa88833e4f7bdcbfa0ca",
+   "zeichen": 17984
   },
   "ustg19": {
    "url": "https://www.gesetze-im-internet.de/ustg_1980/__19.html",
@@ -59,13 +59,18 @@
   },
   "bmf-faq": {
    "url": "https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html",
-   "sha256": "0a5a32a7d4125a98240a99451102d785d51649205f12f22ed9ef47b4d14457fe",
-   "zeichen": 32595
+   "sha256": "9b213ce4fdee6b967d4708bcc047fed5931048a93e27411e417757059b22657c",
+   "zeichen": 37131
   },
   "bmf-2025": {
    "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-10-15-einfuehrung-obligatorische-e-rechnung.pdf?__blob=publicationFile&v=3",
    "sha256": "ac3d7a12fe2430db2b483e0f0c9e6290af61a201ead4f88e9b600c827ca1f339",
    "zeichen": 83340
+  },
+  "bmf-2026": {
+   "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2",
+   "sha256": "7ea846ea559de1ed4d02d6f2745ae99fbe67214ba144439f9c2b4481836ff35f",
+   "zeichen": 23232
   },
   "kosit-xrechnung": {
    "url": "https://xeinkauf.de/xrechnung/",
@@ -74,13 +79,13 @@
   },
   "kosit-validator": {
    "url": "https://github.com/itplr-kosit/validator",
-   "sha256": "443dab8efd88311ff3b9f6d71a1561f20c3e38a87b3cbcfc446717eab56d8c17",
-   "zeichen": 6205
+   "sha256": "86209f8fe6580df911683c5b78c34c0fde0aad1de98ef93691efff68e6aed3b7",
+   "zeichen": 14
   },
   "kosit-testsuite": {
    "url": "https://github.com/itplr-kosit/xrechnung-testsuite",
-   "sha256": "db2b97be7435a2a05832f067f40bd421948f44e8329bd8d056b1580ce83f3f69",
-   "zeichen": 3280
+   "sha256": "919e8b561d0b03edf4676ff9eb545dc33cefb0583d8ced360f7a56d7bfdc6201",
+   "zeichen": 19
   },
   "leitweg-spec": {
    "url": "https://xeinkauf.de/app/uploads/2022/11/Leitweg-ID-Formatspezifikation-v2-0-2-1.pdf",
@@ -89,8 +94,8 @@
   },
   "ferd": {
    "url": "https://www.ferd-net.de/standards/zugferd",
-   "sha256": "ac44317c70d579e8ee7207c401b14891bf6e7503cd23fa583c1a86e48af787e4",
-   "zeichen": 4558
+   "sha256": "c9809a653d59176c97f51f038bc6ee731c49248fac97d5483538bcb5ca4b8d95",
+   "zeichen": 4552
   },
   "elster-viewer": {
    "url": "https://www.e-rechnung.elster.de/",

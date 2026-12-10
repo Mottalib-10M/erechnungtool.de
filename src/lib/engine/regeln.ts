@@ -52,7 +52,8 @@ export function formZulaessig(jahr: number, form: Form, vorjahr: number, ausnahm
   const klein = vorjahr <= PF.umsatzgrenze;
   if (form === 'edi') return jahr <= 2027 ? { z: 'zustimmung', bis: PF.ediBis } : { z: 'nein' };
   // Papier ist bis zum Ende der Übergangszeit immer zulässig, PDF (sonstige elektronische Rechnung) nur mit Zustimmung.
-  if (jahr <= 2026) return { z: form === 'papier' ? 'ja' : 'zustimmung', bis: PF.papierBis };
+  // § 27 Abs. 38 Nr. 1 UStG : Übermittlung bis 31.12.2026 ; BMF-FAQ Frage 11 beanstandet bis 30.06.2027 nicht (Nichtbeanstandung, nicht Gesetz).
+  if (jahr <= 2026) return { z: form === 'papier' ? 'ja' : 'zustimmung', bis: PF.nachfristBmf };
   if (jahr === 2027 && klein) return { z: form === 'papier' ? 'ja' : 'zustimmung', bis: PF.kleinBis };
   return { z: 'nein' };
 }

@@ -14,7 +14,9 @@
     "ausstellenAbKlein": "2028-01-01",
     "umsatzgrenze": 800000,
     "ausstellungsfristMonate": 6,
-    "retrieved_at": "2026-10-25",
+    "nachfristBmf": "2027-06-30",
+    "nachfristBmfSource": "bmf-faq",
+    "retrieved_at": "2026-12-10",
     "source": "ustg27"
   },
   "ausnahmen": {
@@ -71,15 +73,15 @@
     "xrechnung": "3.0.2",
     "xrechnungGueltigBis": "2027-07-31",
     "xrechnungNaechste": "4.0",
-    "zugferd": "2.5.2",
-    "zugferdStand": "2026-08-04",
+    "zugferd": "2.6",
+    "zugferdStand": "2026-12-02",
     "zugferdMindest": "2.0.1",
     "xrCustomization": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
     "en16931Id": "urn:cen.eu:en16931:2017",
     "peppolProfile": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
     "kositValidator": "1.6.3",
     "kositKonfiguration": "2026-08-31",
-    "retrieved_at": "2026-10-25",
+    "retrieved_at": "2026-12-10",
     "source": "kosit-xrechnung",
     "zugferdBund": "2.2.0"
   },
@@ -87,11 +89,15 @@
     "schreiben2024": "2024-10-15",
     "schreiben2025": "2025-10-15",
     "gz2025": "III C 2 - S 7287-a/00019/007/243",
+    "schreiben2026": "2026-10-15",
+    "gz2026": "III C 5 - S 7287-a/00019/021/017",
+    "nichtbeanstandungBis2030": "2030-06-30",
     "gobd": "2019-11-28",
     "gobdGeaendert": "2025-07-14",
-    "retrieved_at": "2026-10-25",
+    "retrieved_at": "2026-12-10",
     "source": "bmf-2025",
-    "gobdGz": "IV D 2 - S 0316/00128/005/088"
+    "gobdGz": "IV D 2 - S 0316/00128/005/088",
+    "source2026": "bmf-2026"
   },
   "sources": {
     "ustg14": {
@@ -183,6 +189,13 @@
       "label": {
         "de": "BMF-Schreiben vom 15. Oktober 2025 zur obligatorischen E-Rechnung (PDF)",
         "en": "Federal Finance Ministry letter of 15 October 2025 on mandatory e-invoicing (PDF, German)"
+      }
+    },
+    "bmf-2026": {
+      "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2",
+      "label": {
+        "de": "BMF-Schreiben vom 15. Oktober 2026: ergänzende Regelungen zur obligatorischen E-Rechnung (PDF)",
+        "en": "Federal Finance Ministry letter of 15 October 2026: supplementary rules on mandatory e-invoicing (PDF, German)"
       }
     },
     "kosit-xrechnung": {

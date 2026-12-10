@@ -10,10 +10,13 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-25';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Mise en ligne du site : datePublished, ne bouge pas. */
+export const SITE_PUBLISHED = '2026-10-25';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber eines kostenlosen E-Rechnung-Werkzeugs: Pflicht-Check nach UStG, Viewer, Prüfung und Erstellung von XRechnung und ZUGFeRD im Browser", "en": "Publisher of a free German e-invoicing toolkit: obligation check under the VAT Act, viewer, checker and creator for XRechnung and ZUGFeRD in the browser"};
-export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners ist ein unabhängiger Herausgeber. Für E-Rechnung-Check liest es § 14 und § 27 Abs. 38 UStG, die §§ 33, 34 und 34a UStDV, die BMF-Schreiben vom 15. Oktober 2024 und 15. Oktober 2025 sowie die Spezifikationen von KoSIT (XRechnung 3.0.2) und FeRD (ZUGFeRD 2.5.2) und baut daraus Werkzeuge, die vollständig im Browser laufen. Radif Partners ist keine Behörde, kein Steuerberater und gibt keine Steuerberatung.", "en": "Radif Partners is an independent publisher. For E-Rechnung-Check it reads sections 14 and 27(38) of the German VAT Act, sections 33, 34 and 34a of the VAT Implementing Ordinance, the Federal Finance Ministry letters of 15 October 2024 and 15 October 2025 and the KoSIT (XRechnung 3.0.2) and FeRD (ZUGFeRD 2.5.2) specifications, and turns them into tools that run entirely in your browser. It is not an authority or a tax adviser and gives no tax advice."};
+export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners ist ein unabhängiger Herausgeber. Für E-Rechnung-Check liest es § 14 und § 27 Abs. 38 UStG, die §§ 33, 34 und 34a UStDV, die BMF-Schreiben vom 15. Oktober 2024, 15. Oktober 2025 und 15. Oktober 2026 sowie die Spezifikationen von KoSIT (XRechnung 3.0.2) und FeRD (ZUGFeRD 2.6) und baut daraus Werkzeuge, die vollständig im Browser laufen. Radif Partners ist keine Behörde, kein Steuerberater und gibt keine Steuerberatung.", "en": "Radif Partners is an independent publisher. For E-Rechnung-Check it reads sections 14 and 27(38) of the German VAT Act, sections 33, 34 and 34a of the VAT Implementing Ordinance, the Federal Finance Ministry letters of 15 October 2024, 15 October 2025 and 15 October 2026 and the KoSIT (XRechnung 3.0.2) and FeRD (ZUGFeRD 2.6) specifications, and turns them into tools that run entirely in your browser. It is not an authority or a tax adviser and gives no tax advice."};
 /** Sujets sur lesquels l'editeur est competent (schema.org knowsAbout). Ce sont les
  *  themes reellement traites par le site, pas une liste de mots-cles : un sujet
  *  declare ici sans page qui le couvre est une declaration fausse. */
