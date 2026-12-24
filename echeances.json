@@ -1,5 +1,6 @@
 [
   {"page": "/de/xrechnung/", "chiffre": "XRechnung 4.0 finale (Vorversion September 2026, final voraussichtlich Frühjahr 2027)", "source": "KoSIT, https://xeinkauf.de/xrechnung/", "relireLe": "2027-03-15"},
   {"page": "/de/xrechnung/", "chiffre": "Ende der Gültigkeit von XRechnung 3.0 (mindestens bis 31.07.2027)", "source": "KoSIT, https://xeinkauf.de/xrechnung/", "relireLe": "2027-05-01"},
-  {"page": "/de/e-rechnung-fristen/", "chiffre": "Nichtbeanstandung BMF bis 30.06.2027 für Leistungen vor 2027 (FAQ Frage 11)", "source": "BMF-FAQ E-Rechnung, https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html", "relireLe": "2027-01-15"}
+  {"page": "/de/e-rechnung-fristen/", "chiffre": "Nichtbeanstandung BMF bis 30.06.2027 für Leistungen vor 2027 (FAQ Frage 11)", "source": "BMF-FAQ E-Rechnung, https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html", "relireLe": "2027-01-15"},
+  {"page": "/de/", "chiffre": "Textes sur la période de transition : reformulés le 2026-12-24 par année de prestation (« für Leistungen bis Ende 2026 »), justes avant et après le 1er janvier ; vérifier au passage qu'aucune phrase ne dit plus « bis Ende 2026 dürfen alle »", "source": "§ 27 Abs. 38 UStG, https://www.gesetze-im-internet.de/ustg_1980/__27.html", "relireLe": "2027-01-15"}
 ]

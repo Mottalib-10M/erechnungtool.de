@@ -43,7 +43,7 @@ ${h.mini('empfang', { p: ['postfach', 'lesen'], c: 'Alle vier Punkte prüfen' })
 </ul>
 <p>Der ${h.a('erstellen', 'Rechnungsersteller')} kennt diesen Fall: Wählen Sie bei der Umsatzsteuer „§ 19“, und er setzt Kategorie, Befreiungsgrund und Kennung selbst. Die erzeugte Datei haben wir mit dem Validator der KoSIT geprüft.</p>
 <h2>Wenn aus dem Kleinunternehmen ein normales wird</h2>
-<p>Wachsen Sie über die Grenze, wechseln Sie in die Regelbesteuerung und damit in den normalen Fahrplan der E-Rechnung. Wer im laufenden Jahr ${h.eur(KU.laufend)} überschreitet, muss ab diesem Umsatz Steuer ausweisen; ob die Rechnung dann schon elektronisch sein muss, hängt vom Jahr ab. Im Jahr 2026 dürfen alle noch Papier oder PDF verwenden, 2027 alle mit höchstens ${h.eur(PF.umsatzgrenze)} Vorjahresumsatz, ab ${h.day(PF.ausstellenAbKlein)} niemand mehr. Die Einzelheiten stehen unter ${h.a('fristen', 'Fristen der E-Rechnung')}.</p>
+<p>Wachsen Sie über die Grenze, wechseln Sie in die Regelbesteuerung und damit in den normalen Fahrplan der E-Rechnung. Wer im laufenden Jahr ${h.eur(KU.laufend)} überschreitet, muss ab diesem Umsatz Steuer ausweisen; ob die Rechnung dann schon elektronisch sein muss, hängt vom Jahr ab. Für Leistungen des Jahres 2026 dürfen alle noch Papier oder PDF verwenden, für Leistungen 2027 alle mit höchstens ${h.eur(PF.umsatzgrenze)} Vorjahresumsatz, ab ${h.day(PF.ausstellenAbKlein)} niemand mehr. Die Einzelheiten stehen unter ${h.a('fristen', 'Fristen der E-Rechnung')}.</p>
 <p>Planen Sie den Wechsel rechtzeitig: Ein Rechnungsprogramm, das XRechnung oder ZUGFeRD erzeugt, kostet Zeit bei der Einrichtung. Für die ersten Rechnungen genügt der kostenlose Ersteller, der nichts speichert und keine Daten überträgt.</p>
 `,
   },
@@ -79,7 +79,7 @@ ${h.mini('empfang', { p: ['postfach', 'lesen'], c: 'Check all four points' })}
 </ul>
 <p>The ${h.a('erstellen', 'invoice creator')} handles this case: choose “Sec. 19” under VAT and it sets the category, the exemption reason and the identifier itself. We checked the resulting file with the KoSIT validator.</p>
 <h2>When the small business becomes a normal one</h2>
-<p>If you grow beyond the limit, you move to standard taxation and thus onto the normal e-invoicing timetable. Exceed ${h.eur(KU.laufend)} in the current year and you must show VAT from that supply on; whether the invoice must already be electronic depends on the year. In 2026 everyone may still use paper or PDF, in 2027 everyone with prior-year turnover of no more than ${h.eur(PF.umsatzgrenze)}, and from ${h.day(PF.ausstellenAbKlein)} nobody. The details are on ${h.a('fristen', 'e-invoicing deadlines')}.</p>
+<p>If you grow beyond the limit, you move to standard taxation and thus onto the normal e-invoicing timetable. Exceed ${h.eur(KU.laufend)} in the current year and you must show VAT from that supply on; whether the invoice must already be electronic depends on the year. For supplies made in 2026 everyone may still use paper or PDF, for supplies made in 2027 everyone with prior-year turnover of no more than ${h.eur(PF.umsatzgrenze)}, and from ${h.day(PF.ausstellenAbKlein)} nobody. The details are on ${h.a('fristen', 'e-invoicing deadlines')}.</p>
 <p>Plan the switch in time: setting up invoicing software that produces XRechnung or ZUGFeRD takes a while. For the first invoices the free creator is enough; it stores nothing and transmits no data.</p>
 `,
   },
