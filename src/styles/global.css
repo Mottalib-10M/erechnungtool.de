@@ -161,4 +161,6 @@ footer [class*="bg-"]:not([aria-hidden]) { background:transparent !important; }
 main [data-outil] :is([data-chrome],[data-outil]) :is(p,span,div,strong,output,dd):is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not([class*="text-white"]):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not(h1), main [data-outil][data-chrome] :is(p,span,div,strong,output,dd):is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not([class*="text-white"]):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not(h1) { color:#DD0000 !important; }
 
 /* Indice des tableaux qui débordent sur mobile (attribut posé par le script de fin de BaseLayout) */
+/* L'indice ajoute une ligne au-dessus du tableau : marge haute réduite pour rester sous 48 px de blanc (check-layout, comme monare.fr). */
+.prose .overflow-x-auto[data-indice-defilement] { margin-top: 1.25em; }
 [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
