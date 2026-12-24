@@ -6,7 +6,7 @@ export function ResultCard({ label, value, sub, children }: { label: string; val
   return (
     <div data-resultat aria-live="polite" className="rounded-lg border-t-4 border-accent-500 bg-navy-50 p-4 sm:p-5">
       <p className="text-sm font-medium text-navy-700">{label}</p>
-      <p className="tabular-nums mt-1 text-[2.3rem] font-bold leading-tight text-navy-900">{value}</p>
+      <p className="tabular-nums mt-1 text-[clamp(1.4rem,7.5vw,2.3rem)] font-bold leading-tight text-navy-900">{value}</p>
       {sub && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
       {children}
     </div>

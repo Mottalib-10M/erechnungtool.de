@@ -90,6 +90,7 @@ h1 { font-weight: 700; } h2 { font-weight: 650; } h3 { font-weight: 600; }
   .limits dd { font-size: 1.25rem; font-weight: 700; color: var(--color-navy-900); font-variant-numeric: tabular-nums; }
 }
 .prose .not-prose table { margin-top: 0; margin-bottom: 0; }
+.prose code::before, .prose code::after { content: none; }
 
 
 /* E-Rechnung : identifiants longs (URN, IBAN, Leitweg-ID) sans débordement à 320 px. */
@@ -130,7 +131,7 @@ main [data-outil] :is(p,span,small,strong,a,label,li,dt,dd,h2,h3,summary):not([d
 main [data-outil][data-chrome] :is(p,label,span,h2,h3,li,dt,dd,td,th,legend,small,strong):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not([class*="text-white"]) { color:#0F172A !important; }
 main [data-outil] :is([class*="text-navy-4"],[class*="text-navy-5"],[class*="text-gray-4"],[class*="text-gray-5"],[class*="text-slate-4"],[class*="text-slate-5"]) { color:#334155 !important; }
 /* Chiffres-résultats grands, dans l'accent, sur fond teinté */
-main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]):not([class*="text-white"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]) { font-size:2.1rem !important; line-height:1.15 !important; color:#DD0000 !important; background:#EEEEEE; border-radius:8px; padding:.05em .3em; }
+main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]):not([class*="text-white"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]) { font-size:clamp(1.4rem,7vw,2.1rem) !important; line-height:1.15 !important; color:#DD0000 !important; background:#EEEEEE; border-radius:8px; padding:.05em .3em; }
 /* Sections alternées blanc / teinte */
 /* le simulateur a quitté la colonne (bandeau) : parité des div inversée pour garder la même alternance */
 main:has([data-outil]) [data-bandeau] + div:not(:has(> article)) > :is(div:nth-of-type(even),section:nth-of-type(odd)), main:has([data-outil]) [data-bandeau] + div > article > :is(div:nth-of-type(even),section:nth-of-type(odd)) { background:#DEDEDE; box-shadow:0 0 0 100vmax #DEDEDE; clip-path:inset(0 -100vmax); padding-top:1.5rem; padding-bottom:1.5rem; }

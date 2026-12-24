@@ -8,8 +8,8 @@ import { t } from '../i18n/ui';
 import type { Locale } from '../i18n/routes';
 interface Props { text: string; lang: Locale; id: string; sentences?: number; class?: string }
 const { text, lang, id, sentences = 1, class: cls = '' } = Astro.props;
-// Coupe entre deux phrases : ponctuation finale, espace, puis majuscule. « 7,5 % » ne coupe pas.
-const parts = text.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+// Coupe entre deux phrases : ponctuation finale, espace, puis majuscule. « 7,5 % » et « vom 15. Oktober » ne coupent pas.
+const parts = text.split(/(?<=[.!?])(?<!\s\d{1,2}\.)\s+(?=\p{Lu})/u);
 const head = parts.slice(0, sentences).join(' ').trim();
 const rest = parts.slice(sentences).join(' ').trim();
 ---

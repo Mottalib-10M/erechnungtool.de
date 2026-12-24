@@ -483,8 +483,8 @@ function ediSpec(l: Lang, a?: Args): ToolSpec {
 function leitwegMiniSpec(l: Lang, a?: Args): ToolSpec {
   return {
     inputs: [
-      { id: 'grob', label: T(l, 'Grobadressierung (Ziffern)', 'Coarse address (digits)'), def: Number(a?.grob ?? 991), max: 999999999999, decimals: 0 },
-      { id: 'fein', label: T(l, 'Feinadressierung (Ziffern)', 'Fine address (digits)'), def: Number(a?.fein ?? 12345), max: 999999999999, decimals: 0 },
+      { id: 'grob', label: T(l, 'Grobadressierung (Ziffern)', 'Coarse address (digits)'), def: Number(a?.grob ?? 991), max: 999999999999, decimals: 0, plain: true },
+      { id: 'fein', label: T(l, 'Feinadressierung (Ziffern)', 'Fine address (digits)'), def: Number(a?.fein ?? 12345), max: 999999999999, decimals: 0, plain: true },
     ],
     run: (v) => {
       const g = String(Math.round(n(v, 'grob'))).padStart(2, '0'), f = n(v, 'fein') > 0 ? String(Math.round(n(v, 'fein'))) : '';
