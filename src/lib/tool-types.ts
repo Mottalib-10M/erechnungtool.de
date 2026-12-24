@@ -2,10 +2,12 @@
 export type V = Record<string, number | string>;
 export interface NumIn { kind?: 'num'; id: string; label: string; def: number; unit?: string; max?: number; decimals?: number; help?: string; adv?: boolean; wide?: boolean; /** année : sans séparateur de milliers */ plain?: boolean }
 export interface ChoiceIn { kind: 'choice'; id: string; label: string; def: string; options: Array<{ value: string; label: string }>; help?: string; adv?: boolean; wide?: boolean }
+/** Kennung aus Ziffern (Leitweg-ID) : ein Text, keine Zahl, sonst geht die führende Null verloren. */
+export interface DigitsIn { kind: 'digits'; id: string; label: string; def: string; maxLength: number; help?: string; adv?: boolean; wide?: boolean }
 export type Opt = { value: string; label: string };
 /** Options can depend on the other fields (the counties of the chosen state). */
 export interface SelectIn { kind: 'select'; id: string; label: string; def: string; options: Opt[] | ((v: V) => Opt[]); help?: string; adv?: boolean; wide?: boolean }
-export type Input = NumIn | ChoiceIn | SelectIn;
+export type Input = NumIn | DigitsIn | ChoiceIn | SelectIn;
 export interface OutTable { caption?: string; headers: string[]; rows: string[][]; align?: Array<'l' | 'r'> }
 export interface ToolOut {
   label: string; value: string; sub?: string;

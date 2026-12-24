@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
+import DigitsField from '../ui/DigitsField';
 import SelectField from '../ui/SelectField';
 import { Choice, ResultCard, Rows, ShareRow } from './parts';
 import { readParams, updateURL } from '../../lib/url-state';
@@ -29,6 +30,7 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
       if (x === null) continue;
       if (i.kind === 'choice') { if (i.options.some((o) => o.value === x)) next[i.id] = x; }
       else if (i.kind === 'select') { if (optsOf(i, next).some((o) => o.value === x)) next[i.id] = x; }
+      else if (i.kind === 'digits') next[i.id] = x.replace(/\D/g, '').slice(0, i.maxLength);
       else { const f = parseFloat(x); if (!isNaN(f)) next[i.id] = Math.min(f, i.max ?? Infinity); }
     }
     setV(next);
@@ -42,6 +44,7 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
     const cls = i.wide ? 'sm:col-span-2' : '';
     if (i.kind === 'choice') return <div key={i.id} className={`grid grid-rows-subgrid row-span-3 ${cls}`}><Choice id={id} label={i.label} value={String(rv[i.id])} options={i.options} onChange={set(i.id)} /></div>;
     if (i.kind === 'select') return <SelectField key={i.id} id={id} label={i.label} value={String(rv[i.id])} onChange={set(i.id)} options={optsOf(i, rv)} help={i.help} className={cls} />;
+    if (i.kind === 'digits') return <DigitsField key={i.id} id={id} label={i.label} value={String(rv[i.id])} onChange={set(i.id)} maxLength={i.maxLength} help={i.help} className={cls} />;
     return <NumberField key={i.id} id={id} label={i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} plain={i.plain} help={i.help} className={cls} lang={lang} />;
   };
   const main = spec.inputs.filter((i) => !i.adv), adv = spec.inputs.filter((i) => i.adv);

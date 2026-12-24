@@ -483,13 +483,13 @@ function ediSpec(l: Lang, a?: Args): ToolSpec {
 function leitwegMiniSpec(l: Lang, a?: Args): ToolSpec {
   return {
     inputs: [
-      { id: 'grob', label: T(l, 'Grobadressierung (Ziffern)', 'Coarse address (digits)'), def: Number(a?.grob ?? 991), max: 999999999999, decimals: 0, plain: true },
-      { id: 'fein', label: T(l, 'Feinadressierung (Ziffern)', 'Fine address (digits)'), def: Number(a?.fein ?? 12345), max: 999999999999, decimals: 0, plain: true },
+      { kind: 'digits', id: 'grob', label: T(l, 'Grobadressierung (Ziffern)', 'Coarse address (digits)'), def: String(a?.grob ?? '991'), maxLength: 12 },
+      { kind: 'digits', id: 'fein', label: T(l, 'Feinadressierung (Ziffern)', 'Fine address (digits)'), def: String(a?.fein ?? '12345'), maxLength: 30 },
     ],
     run: (v) => {
-      const g = String(Math.round(n(v, 'grob'))).padStart(2, '0'), f = n(v, 'fein') > 0 ? String(Math.round(n(v, 'fein'))) : '';
-      const pz = pruefeLeitweg(`${g}${f ? `-${f}` : ''}-00`).erwartet ?? '';
-      const id = `${g}${f ? `-${f}` : ''}-${pz}`;
+      const g = String(v.grob), f = String(v.fein);
+      const pz = pruefeLeitweg(`${g}${f ? `-${f}` : ''}-00`).erwartet ?? '–';
+      const id = pz === '–' ? pz : `${g}${f ? `-${f}` : ''}-${pz}`;
       const land = pruefeLeitweg(id).land;
       return {
         label: T(l, 'Vollständige Leitweg-ID', 'Complete Leitweg-ID'), value: id,

@@ -6,6 +6,7 @@
  */
 import { useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
+import DigitsField from '../ui/DigitsField';
 import SelectField from '../ui/SelectField';
 import { getTool } from '../../lib/tool-specs';
 import { optsOf, resolve, type V } from '../../lib/tool-types';
@@ -29,11 +30,12 @@ export default function MiniSim({ kind, lang, href, arg }: Props) {
         <form data-simulateur-secondaire className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-y-3 sm:sticky sm:top-24 sm:self-start" onSubmit={(e) => e.preventDefault()}>
           {shown.map((i) => (i.kind === 'choice' || i.kind === 'select')
             ? <SelectField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={String(rv[i.id])} onChange={set(i.id)} options={i.kind === 'select' ? optsOf(i, rv) : i.options} />
+            : i.kind === 'digits' ? <DigitsField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={String(rv[i.id])} onChange={set(i.id)} maxLength={i.maxLength} />
             : <NumberField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} plain={i.plain} lang={lang} />)}
         </form>
         <div aria-live="polite" className="rounded-lg border-l-4 border-accent-500 bg-navy-50 p-4">
           <p className="text-sm font-medium text-navy-600">{out.label}</p>
-          <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900">{out.value}</p>
+          <p className="tabular-nums mt-1 text-3xl font-bold [overflow-wrap:anywhere] text-navy-900">{out.value}</p>
           <table className="mt-3 w-full table-fixed text-sm"><tbody className="divide-y divide-navy-200">
             {out.rows.slice(0, 4).map(([l, x]) => <tr key={l}><td className="py-1.5 pe-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="w-[42%] tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:anywhere]">{x}</td></tr>)}
           </tbody></table>
